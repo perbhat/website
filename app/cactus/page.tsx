@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const DOWNLOAD_URL =
-  "https://github.com/perbhat/pknotes/releases/download/cactus-v0.1.0/Cactus-0.1.0-arm64.dmg";
+  "https://github.com/perbhat/website/releases/download/cactus-v0.1.0/Cactus-0.1.0-arm64.dmg";
 
 const notes = [
   {
