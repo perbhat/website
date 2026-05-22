@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Cactus - Perbhat",
-  description:
-    "Cactus is a lightweight Markdown notes app for people who want barebones, local notes without the ceremony.",
+  description: "Cactus is a lightweight Markdown notes app for Mac.",
 };
 
 export default function CactusLayout({
