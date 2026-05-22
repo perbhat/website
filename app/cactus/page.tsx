@@ -62,14 +62,14 @@ export default function CactusPage() {
           download
         </a>
 
-        <section className="mb-16 h-[500px] w-full max-w-[920px] overflow-hidden rounded-[28px] border border-[#dedede] bg-[#f5f5f5] shadow-[0_22px_60px_rgba(0,0,0,0.08)] max-[700px]:h-[440px]">
-          <div className="relative h-full overflow-hidden bg-[#f5f5f5] text-[#424248]">
-            <aside className="absolute bottom-3 left-3 top-3 w-[210px] rounded-[20px] bg-[#f1f2f3] px-5 py-8 shadow-[0_18px_50px_rgba(0,0,0,0.12)] max-[620px]:hidden">
+        <section className="mb-16 h-[500px] w-full max-w-[920px] overflow-hidden rounded-[28px] border border-[#30332f] bg-[#191a18] shadow-[0_22px_60px_rgba(0,0,0,0.22)] dark:border-[#dedede] dark:bg-[#f5f5f5] dark:shadow-[0_22px_60px_rgba(0,0,0,0.08)] max-[700px]:h-[440px]">
+          <div className="relative h-full overflow-hidden bg-[#1b1e1a] text-[#e7e4dc] dark:bg-[#f5f5f5] dark:text-[#424248]">
+            <aside className="absolute bottom-3 left-3 top-3 w-[210px] rounded-[20px] bg-[#20241f] px-5 py-8 shadow-[0_18px_50px_rgba(0,0,0,0.22)] dark:bg-[#f1f2f3] dark:shadow-[0_18px_50px_rgba(0,0,0,0.12)] max-[620px]:hidden">
               <div className="mb-7 flex items-center justify-between">
-                <p className="m-0 text-[1.02rem] font-bold text-[#33343a]">
+                <p className="m-0 [font-family:var(--font-lora)] text-[1.02rem] font-bold text-[#f3f1ea] dark:text-[#33343a]">
                   All Notes
                 </p>
-                <span className="relative h-5 w-5 text-[#8e9197]">
+                <span className="relative h-5 w-5 text-[#a5aaa2] dark:text-[#8e9197]">
                   <span className="absolute left-[2px] top-[1px] h-[11px] w-[11px] rounded-full border-2 border-current" />
                   <span className="absolute left-[13px] top-[13px] h-[2px] w-[8px] rotate-45 rounded-full bg-current" />
                 </span>
@@ -82,18 +82,20 @@ export default function CactusPage() {
               ].map(([title, date], index) => (
                 <article
                   key={title}
-                  className={`mb-3 rounded-[14px] px-4 py-3 ${
-                    index === 0 ? "bg-[#e4e4e7]" : ""
+                  className={`mb-3 rounded-[14px] px-4 py-3 [font-family:var(--font-lora)] ${
+                    index === 0 ? "bg-[#303630] dark:bg-[#e4e4e7]" : ""
                   }`}
                 >
-                  <h2 className="mb-1 truncate text-[0.88rem] font-bold leading-tight text-[#3c3c42]">
+                  <h2 className="mb-1 truncate text-[0.88rem] font-bold leading-tight text-[#f2f0e9] dark:text-[#3c3c42]">
                     {title}
                   </h2>
-                  <p className="m-0 truncate text-[0.78rem] font-semibold leading-5 text-[#8d8f95]">
-                    <span className="text-[#4b4c51]">{date}</span> No
-                    additional text
+                  <p className="m-0 truncate text-[0.78rem] font-semibold leading-5 text-[#a5aca0] dark:text-[#8d8f95]">
+                    <span className="text-[#f0eee2] dark:text-[#4b4c51]">
+                      {date}
+                    </span>{" "}
+                    No additional text
                   </p>
-                  <p className="mt-2 flex items-center gap-2 text-[0.78rem] font-semibold text-[#9a9ca2]">
+                  <p className="mt-2 flex items-center gap-2 text-[0.78rem] font-semibold text-[#9da598] dark:text-[#9a9ca2]">
                     <span className="inline-block h-2.5 w-3 rounded-[2px] border-2 border-current" />
                     Notes
                   </p>
@@ -102,15 +104,15 @@ export default function CactusPage() {
             </aside>
 
             <section className="relative h-full pl-[260px] pr-10 pt-20 max-[620px]:pl-8 max-[620px]:pr-8">
-              <div className="absolute right-4 top-4 flex items-center gap-2 text-[0.92rem] text-[#a1a2a7]">
-                <span className="rounded-full border border-[#d5d8ce] px-2.5 py-1.5">
+              <div className="absolute right-4 top-4 flex items-center gap-2 text-[0.92rem] text-[#c5c8bf] dark:text-[#a1a2a7]">
+                <span className="rounded-full border border-[#3d423b] px-2.5 py-1.5 dark:border-[#d5d8ce]">
                   Aa
                 </span>
-                <span className="rounded-full border border-[#d5d8ce] px-2.5 py-1.5 font-semibold">
+                <span className="rounded-full border border-[#3d423b] px-2.5 py-1.5 font-semibold dark:border-[#d5d8ce]">
                   B<span className="italic">I</span>
                   <span className="underline">U</span>
                 </span>
-                <span className="grid h-8 w-8 place-items-center rounded-full border border-[#d5d8ce]">
+                <span className="grid h-8 w-8 place-items-center rounded-full border border-[#3d423b] dark:border-[#d5d8ce]">
                   <span className="flex flex-col gap-[3px]">
                     <span className="h-1 w-1 rounded-full bg-current" />
                     <span className="h-1 w-1 rounded-full bg-current" />
@@ -120,10 +122,10 @@ export default function CactusPage() {
               </div>
 
               <div className="max-w-[620px]">
-                <h2 className="font-[var(--font-lora)] text-[clamp(2.25rem,4vw,4rem)] font-bold leading-[1.12] text-[#3e3e44]">
+                <h2 className="[font-family:var(--font-lora)] text-[clamp(2.25rem,4vw,4rem)] font-bold leading-[1.12] text-[#f2f0e9] dark:text-[#3e3e44]">
                   For Faisal had a fire within him
                 </h2>
-                <p className="mt-7 max-w-[520px] font-[var(--font-lora)] text-[1.22rem] leading-[1.8] text-[#55565c]">
+                <p className="mt-7 max-w-[520px] [font-family:var(--font-lora)] text-[1.22rem] leading-[1.8] text-[#c7c3ba] dark:text-[#55565c]">
                   and for the first time he was ready to hear its wisdom.
                 </p>
               </div>
