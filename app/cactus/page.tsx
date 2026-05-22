@@ -95,9 +95,9 @@ export default function CactusPage() {
               </div>
 
               {[
-                ["Hey, I can see how important this is", "5/21/26"],
-                ["Ideas for Cactus", "5/20/26"],
-                ["Weekend list", "5/18/26"],
+                ["For Faisal had a fire within him", "5/21/26"],
+                ["The first time he listened", "5/20/26"],
+                ["A small note before morning", "5/18/26"],
               ].map(([title, date], index) => (
                 <article
                   key={title}
@@ -111,8 +111,8 @@ export default function CactusPage() {
                     {title}
                   </h2>
                   <p className="m-0 truncate text-[0.78rem] leading-5 text-[#9ca499]">
-                    <span className="text-[#f0eee2]">{date}</span> plain text,
-                    folders, and quiet writing.
+                    <span className="text-[#f0eee2]">{date}</span> and for the
+                    first time he was ready...
                   </p>
                 </article>
               ))}
@@ -138,11 +138,11 @@ export default function CactusPage() {
 
               <div className="max-w-[22rem] pt-10">
                 <p className="mb-4 text-[0.82rem] text-[#868b80]">5/21/26</p>
-                <h2 className="mb-6 font-[var(--font-playfair)] text-[clamp(2.1rem,4vw,3.25rem)] font-normal leading-[1.04] text-[#171914]">
-                  Notes without ceremony
+                <h2 className="mb-6 font-[var(--font-playfair)] text-[clamp(1.85rem,3.5vw,2.9rem)] font-normal leading-[1.08] text-[#171914]">
+                  For Faisal had a fire within him
                 </h2>
                 <p className="text-[1.02rem] leading-[1.85] text-[#3c4238]">
-                  Markdown is there when you need it, hidden when you do not.
+                  and for the first time he was ready to hear its wisdom.
                 </p>
               </div>
             </section>
