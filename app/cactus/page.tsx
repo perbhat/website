@@ -62,64 +62,47 @@ export default function CactusPage() {
           download
         </a>
 
-        <section className="mb-16 h-[500px] w-full max-w-[920px] overflow-hidden bg-[#1a1a1a] p-5 max-[700px]:h-[440px] max-[700px]:p-3">
-          <div className="grid h-full overflow-hidden rounded-[26px] border border-[#373c36] bg-[#181b17] text-white max-[620px]:rounded-[18px] min-[621px]:grid-cols-[118px_188px_1fr]">
-            <aside className="border-r border-[#30352f] bg-[#20241f] p-4 max-[620px]:hidden">
-              <p className="mb-7 text-[0.72rem] uppercase tracking-[0.18em] text-[#7d857a]">
-                Folders
-              </p>
-              {["All", "Drafts", "Notes", "Life"].map((folder, index) => (
-                <div
-                  key={folder}
-                  className={`mb-2 flex items-center justify-between rounded-[12px] px-3 py-2 text-[0.78rem] ${
-                    index === 0
-                      ? "bg-[#303630] text-[#f4f4ed]"
-                      : "text-[#a5aca0]"
-                  }`}
-                >
-                  <span>{folder}</span>
-                  <span className="text-[#777f73]">{4 - index}</span>
-                </div>
-              ))}
-            </aside>
-
-            <aside className="border-r border-[#30352f] bg-[#1c201b] p-3 max-[620px]:hidden">
-              <div className="mb-4 flex items-center justify-between">
-                <p className="m-0 text-[0.74rem] uppercase tracking-[0.18em] text-[#7d857a]">
+        <section className="mb-16 h-[500px] w-full max-w-[920px] overflow-hidden rounded-[28px] border border-[#dedede] bg-[#f5f5f5] shadow-[0_22px_60px_rgba(0,0,0,0.08)] max-[700px]:h-[440px]">
+          <div className="relative h-full overflow-hidden bg-[#f5f5f5] text-[#424248]">
+            <aside className="absolute bottom-3 left-3 top-3 w-[210px] rounded-[20px] bg-[#f1f2f3] px-5 py-8 shadow-[0_18px_50px_rgba(0,0,0,0.12)] max-[620px]:hidden">
+              <div className="mb-7 flex items-center justify-between">
+                <p className="m-0 text-[1.02rem] font-bold text-[#33343a]">
                   All Notes
                 </p>
-                <span className="relative h-8 w-8 rounded-full border border-[#3a4038] text-[#dfe3d7]">
-                  <span className="absolute left-[9px] top-[8px] h-[9px] w-[9px] rounded-full border border-current" />
-                  <span className="absolute left-[18px] top-[18px] h-[1px] w-[7px] rotate-45 bg-current" />
+                <span className="relative h-5 w-5 text-[#8e9197]">
+                  <span className="absolute left-[2px] top-[1px] h-[11px] w-[11px] rounded-full border-2 border-current" />
+                  <span className="absolute left-[13px] top-[13px] h-[2px] w-[8px] rotate-45 rounded-full bg-current" />
                 </span>
               </div>
 
               {[
-                ["For Faisal had a fire within him", "5/21/26"],
-                ["The first time he listened", "5/20/26"],
-                ["A small note before morning", "5/18/26"],
+                ["For Faisal had a fire within him", "5/22"],
+                ["I think you're right. Currently", "5/21"],
+                ["How to make toy-like products", "5/21"],
               ].map(([title, date], index) => (
                 <article
                   key={title}
-                  className={`mb-2 rounded-[16px] p-3 ${
-                    index === 0
-                      ? "bg-[#303630]"
-                      : "border border-[#2b302a] bg-[#20251f]"
+                  className={`mb-3 rounded-[14px] px-4 py-3 ${
+                    index === 0 ? "bg-[#e4e4e7]" : ""
                   }`}
                 >
-                  <h2 className="mb-1 truncate text-[0.88rem] font-semibold leading-tight text-[#f2f2eb]">
+                  <h2 className="mb-1 truncate text-[0.88rem] font-bold leading-tight text-[#3c3c42]">
                     {title}
                   </h2>
-                  <p className="m-0 truncate text-[0.78rem] leading-5 text-[#9ca499]">
-                    <span className="text-[#f0eee2]">{date}</span> and for the
-                    first time he was ready...
+                  <p className="m-0 truncate text-[0.78rem] font-semibold leading-5 text-[#8d8f95]">
+                    <span className="text-[#4b4c51]">{date}</span> No
+                    additional text
+                  </p>
+                  <p className="mt-2 flex items-center gap-2 text-[0.78rem] font-semibold text-[#9a9ca2]">
+                    <span className="inline-block h-2.5 w-3 rounded-[2px] border-2 border-current" />
+                    Notes
                   </p>
                 </article>
               ))}
             </aside>
 
-            <section className="relative bg-[#f7f5ed] px-[clamp(1.5rem,4vw,3.6rem)] py-[clamp(2rem,5vw,4.8rem)] text-[#1d211b]">
-              <div className="absolute right-4 top-4 flex items-center gap-1.5 text-[0.74rem] text-[#5b6258]">
+            <section className="relative h-full pl-[260px] pr-10 pt-20 max-[620px]:pl-8 max-[620px]:pr-8">
+              <div className="absolute right-4 top-4 flex items-center gap-2 text-[0.92rem] text-[#a1a2a7]">
                 <span className="rounded-full border border-[#d5d8ce] px-2.5 py-1.5">
                   Aa
                 </span>
@@ -136,12 +119,11 @@ export default function CactusPage() {
                 </span>
               </div>
 
-              <div className="max-w-[22rem] pt-10">
-                <p className="mb-4 text-[0.82rem] text-[#868b80]">5/21/26</p>
-                <h2 className="mb-6 font-[var(--font-playfair)] text-[clamp(1.85rem,3.5vw,2.9rem)] font-normal leading-[1.08] text-[#171914]">
+              <div className="max-w-[620px]">
+                <h2 className="font-[var(--font-lora)] text-[clamp(2.25rem,4vw,4rem)] font-bold leading-[1.12] text-[#3e3e44]">
                   For Faisal had a fire within him
                 </h2>
-                <p className="text-[1.02rem] leading-[1.85] text-[#3c4238]">
+                <p className="mt-7 max-w-[520px] font-[var(--font-lora)] text-[1.22rem] leading-[1.8] text-[#55565c]">
                   and for the first time he was ready to hear its wisdom.
                 </p>
               </div>
