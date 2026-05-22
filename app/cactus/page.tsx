@@ -7,8 +7,8 @@ const DOWNLOAD_URL =
 export default function CactusPage() {
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-white [text-shadow:none]">
-      <main className="mx-auto max-w-[1100px] px-14 py-12 font-sans max-[700px]:px-6">
-        <nav className="mb-16 flex gap-8 text-[1.45rem] leading-none max-[700px]:mb-12 max-[700px]:text-[1.1rem]">
+      <main className="w-full px-14 py-12 font-sans max-[700px]:px-6 max-[700px]:py-8">
+        <nav className="mb-16 flex gap-8 text-[1.35rem] leading-none max-[700px]:mb-12 max-[700px]:text-[1.1rem]">
           <Link
             href="/"
             className="!text-[#1677ff] underline decoration-2 underline-offset-4 hover:!text-[#0058d8]"
@@ -23,25 +23,25 @@ export default function CactusPage() {
           </a>
         </nav>
 
-        <div className="mb-14 flex items-center gap-5">
+        <div className="mb-12 flex items-center gap-5">
           <Image
             src="/cactus/cactus-logo.png"
             alt="Cactus app icon"
-            width={58}
-            height={58}
+            width={52}
+            height={52}
             priority
             className="rounded-[14px]"
           />
         </div>
 
-        <h1 className="mb-14 max-w-[900px] text-[clamp(4.2rem,9vw,7rem)] font-black leading-[0.95] tracking-normal text-[#111]">
+        <h1 className="mb-12 max-w-[900px] text-[clamp(3.25rem,6vw,5rem)] font-black leading-[0.95] tracking-normal text-[#111]">
           hi, this is cactus.
         </h1>
 
-        <div className="max-w-[870px] text-[clamp(2rem,4vw,3rem)] leading-[1.4] tracking-normal text-[#858585]">
-          <p className="mb-16">it&apos;s a mac app i made for myself.</p>
+        <div className="max-w-[900px] text-[clamp(1.75rem,3vw,2.45rem)] leading-[1.45] tracking-normal text-[#858585]">
+          <p className="mb-14">it&apos;s a mac app i made for myself.</p>
 
-          <p className="mb-16">
+          <p className="mb-14">
             one simple, clean place for markdown notes - folders, search, and
             just enough formatting to stay out of your way.
           </p>
@@ -57,12 +57,12 @@ export default function CactusPage() {
 
         <a
           href={DOWNLOAD_URL}
-          className="mb-14 inline-flex rounded-[12px] bg-[#f5f5f5] px-8 py-5 text-[1.6rem] leading-none !text-[#9b9b9b] !no-underline transition-colors hover:bg-[#e9e9e9] hover:!text-[#777] max-[700px]:text-[1.2rem]"
+          className="mb-14 inline-flex rounded-[12px] bg-[#f5f5f5] px-8 py-5 text-[1.35rem] leading-none !text-[#9b9b9b] !no-underline transition-colors hover:bg-[#e9e9e9] hover:!text-[#777] max-[700px]:text-[1.2rem]"
         >
           download
         </a>
 
-        <section className="mb-16 h-[520px] w-full overflow-hidden bg-[#1a1a1a] p-5 max-[700px]:h-[440px] max-[700px]:p-3">
+        <section className="mb-16 h-[520px] w-full max-w-[980px] overflow-hidden bg-[#1a1a1a] p-5 max-[700px]:h-[440px] max-[700px]:p-3">
           <div className="grid h-full overflow-hidden rounded-[26px] border border-[#373c36] bg-[#181b17] text-white max-[620px]:rounded-[18px] min-[621px]:grid-cols-[118px_188px_1fr]">
             <aside className="border-r border-[#30352f] bg-[#20241f] p-4 max-[620px]:hidden">
               <p className="mb-7 text-[0.72rem] uppercase tracking-[0.18em] text-[#7d857a]">
