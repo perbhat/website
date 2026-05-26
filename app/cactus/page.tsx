@@ -1,80 +1,118 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect } from "react";
 
 const DOWNLOAD_URL =
   "https://github.com/perbhat/website/releases/download/cactus-v0.1.0/Cactus-0.1.0-arm64.dmg";
 
 export default function CactusPage() {
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "d" || e.key === "D") {
+        e.preventDefault();
+        window.location.href = DOWNLOAD_URL;
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
+
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-white [text-shadow:none]">
-      <main className="w-full px-14 py-12 font-sans max-[700px]:px-6 max-[700px]:py-8">
-        <nav className="mb-14 flex gap-8 text-[1.12rem] leading-none max-[700px]:mb-12 max-[700px]:text-[1.05rem]">
+      <nav className="mx-auto flex w-full max-w-[1080px] items-center justify-between px-8 pt-7 max-[700px]:px-5 max-[700px]:pt-5">
+        <Link href="/" className="flex items-center gap-2.5 !no-underline">
+          <Image
+            src="/cactus/cactus-logo.png"
+            alt="Cactus"
+            width={28}
+            height={28}
+            priority
+            className="rounded-[7px]"
+          />
+          <span className="text-[0.95rem] font-semibold tracking-tight !text-[#111]">
+            cactus
+          </span>
+        </Link>
+        <div className="flex items-center gap-6 text-[0.92rem]">
           <Link
             href="/"
-            className="!text-[#1677ff] underline decoration-2 underline-offset-4 hover:!text-[#0058d8]"
+            className="!text-[#666] !no-underline hover:!text-[#111]"
           >
             home
           </Link>
           <a
             href={DOWNLOAD_URL}
-            className="!text-[#1677ff] underline decoration-2 underline-offset-4 hover:!text-[#0058d8]"
+            className="inline-flex items-center gap-2 rounded-[8px] bg-[#111] px-3 py-1.5 !text-white !no-underline transition-colors hover:bg-black"
           >
-            download
+            <span>Download</span>
+            <kbd className="grid h-5 min-w-[20px] place-items-center rounded-[4px] bg-white/15 px-1 font-mono text-[0.72rem] font-medium leading-none text-white/90">
+              D
+            </kbd>
           </a>
-        </nav>
-
-        <div className="mb-10 flex items-center gap-5">
-          <Image
-            src="/cactus/cactus-logo.png"
-            alt="Cactus app icon"
-            width={48}
-            height={48}
-            priority
-            className="rounded-[14px]"
-          />
         </div>
+      </nav>
 
-        <h1 className="mb-10 max-w-[760px] text-[clamp(2.85rem,4.4vw,4rem)] font-black leading-[0.95] tracking-normal text-[#111]">
-          hi, this is cactus.
-        </h1>
-
-        <div className="max-w-[760px] text-[clamp(1.35rem,2.1vw,2rem)] leading-[1.5] tracking-normal text-[#858585]">
-          <p className="mb-12">it&apos;s a mac app i made for myself.</p>
-
-          <p className="mb-12">
-            one simple, clean place for markdown notes - folders, search, and
-            just enough formatting to stay out of your way.
+      <main className="mx-auto w-full max-w-[1080px] px-8 max-[700px]:px-5">
+        <section className="pt-20 pb-10 text-center max-[700px]:pt-14 max-[700px]:pb-8">
+          <h1 className="mx-auto max-w-[640px] text-[clamp(2rem,4.2vw,3.25rem)] font-bold leading-[1.05] tracking-tight text-[#111]">
+            The cleanest markdown notes app.
+          </h1>
+          <p className="mx-auto mt-5 max-w-[520px] text-[clamp(1rem,1.4vw,1.12rem)] leading-[1.55] text-[#666]">
+            Cactus is a tiny Mac app for keeping notes in markdown. Local files,
+            fast search, and just enough formatting to stay out of your way.
           </p>
-
-          <p className="mb-12">
-            all local.
-            <br />
-            markdown-based.
-            <br />
-            barebones. enjoy.
+          <div className="mt-8 flex items-center justify-center gap-3 max-[480px]:flex-col">
+            <a
+              href={DOWNLOAD_URL}
+              className="inline-flex items-center gap-2.5 rounded-[10px] bg-[#111] px-5 py-2.5 text-[0.98rem] !text-white !no-underline transition-colors hover:bg-black"
+            >
+              <span>Download Cactus</span>
+              <kbd className="grid h-5 min-w-[20px] place-items-center rounded-[4px] bg-white/15 px-1 font-mono text-[0.72rem] font-medium leading-none text-white/90">
+                D
+              </kbd>
+            </a>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#e5e5e5] px-5 py-2.5 text-[0.98rem] !text-[#333] !no-underline transition-colors hover:bg-[#fafafa]"
+            >
+              <span>About the maker</span>
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
+          <p className="mt-4 text-[0.82rem] text-[#999]">
+            macOS · Apple Silicon · v0.1.0
           </p>
-        </div>
+        </section>
 
-        <a
-          href={DOWNLOAD_URL}
-          className="mb-14 inline-flex rounded-[12px] bg-[#f5f5f5] px-7 py-4 text-[1.12rem] leading-none !text-[#9b9b9b] !no-underline transition-colors hover:bg-[#e9e9e9] hover:!text-[#777] max-[700px]:text-[1.05rem]"
-        >
-          download
-        </a>
-
-        <section className="mb-16 h-[500px] w-full max-w-[920px] overflow-hidden rounded-[28px] border border-[#30332f] bg-[#191a18] shadow-[0_22px_60px_rgba(0,0,0,0.22)] dark:border-[#dedede] dark:bg-[#f5f5f5] dark:shadow-[0_22px_60px_rgba(0,0,0,0.08)] max-[700px]:h-[440px]">
-          <div className="relative h-full overflow-hidden bg-[#1b1e1a] text-[#e7e4dc] dark:bg-[#f5f5f5] dark:text-[#424248]">
-            <aside className="absolute bottom-3 left-3 top-3 w-[210px] rounded-[20px] bg-[#20241f] px-5 py-8 shadow-[0_18px_50px_rgba(0,0,0,0.22)] dark:bg-[#f1f2f3] dark:shadow-[0_18px_50px_rgba(0,0,0,0.12)] max-[620px]:hidden">
-              <div className="mb-7 flex items-center justify-between">
-                <p className="m-0 [font-family:var(--font-lora)] text-[1.02rem] font-bold text-[#f3f1ea] dark:text-[#33343a]">
+        <section className="mx-auto h-[640px] w-full max-w-[960px] overflow-hidden rounded-t-[20px] border border-b-0 border-[#e5e5e5] bg-[#191a18] shadow-[0_22px_60px_rgba(0,0,0,0.10)]">
+          <div className="relative h-full overflow-hidden bg-[#1b1e1a] text-[#e7e4dc]">
+            <div className="flex items-center gap-1.5 px-4 py-3">
+              <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+              <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+              <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+            </div>
+            <aside className="absolute bottom-3 left-3 top-12 w-[210px] rounded-[16px] bg-[#20241f] px-5 py-7 max-[620px]:hidden">
+              <div className="mb-6 flex items-center justify-between">
+                <p className="m-0 [font-family:var(--font-lora)] text-[1rem] font-bold text-[#f3f1ea]">
                   All Notes
                 </p>
-                <span className="relative h-5 w-5 text-[#a5aaa2] dark:text-[#8e9197]">
+                <span className="relative h-5 w-5 text-[#a5aaa2]">
                   <span className="absolute left-[2px] top-[1px] h-[11px] w-[11px] rounded-full border-2 border-current" />
                   <span className="absolute left-[13px] top-[13px] h-[2px] w-[8px] rotate-45 rounded-full bg-current" />
                 </span>
               </div>
-
               {[
                 ["For Faisal had a fire within him", "5/22"],
                 ["I think you're right. Currently", "5/21"],
@@ -82,37 +120,34 @@ export default function CactusPage() {
               ].map(([title, date], index) => (
                 <article
                   key={title}
-                  className={`mb-3 rounded-[14px] px-4 py-3 [font-family:var(--font-lora)] ${
-                    index === 0 ? "bg-[#303630] dark:bg-[#e4e4e7]" : ""
+                  className={`mb-3 rounded-[12px] px-4 py-3 [font-family:var(--font-lora)] ${
+                    index === 0 ? "bg-[#303630]" : ""
                   }`}
                 >
-                  <h2 className="mb-1 truncate text-[0.88rem] font-bold leading-tight text-[#f2f0e9] dark:text-[#3c3c42]">
+                  <h2 className="mb-1 truncate text-[0.85rem] font-bold leading-tight text-[#f2f0e9]">
                     {title}
                   </h2>
-                  <p className="m-0 truncate text-[0.78rem] font-semibold leading-5 text-[#a5aca0] dark:text-[#8d8f95]">
-                    <span className="text-[#f0eee2] dark:text-[#4b4c51]">
-                      {date}
-                    </span>{" "}
-                    No additional text
+                  <p className="m-0 truncate text-[0.76rem] font-semibold leading-5 text-[#a5aca0]">
+                    <span className="text-[#f0eee2]">{date}</span> No additional
+                    text
                   </p>
-                  <p className="mt-2 flex items-center gap-2 text-[0.78rem] font-semibold text-[#9da598] dark:text-[#9a9ca2]">
+                  <p className="mt-2 flex items-center gap-2 text-[0.76rem] font-semibold text-[#9da598]">
                     <span className="inline-block h-2.5 w-3 rounded-[2px] border-2 border-current" />
                     Notes
                   </p>
                 </article>
               ))}
             </aside>
-
-            <section className="relative h-full pl-[260px] pr-10 pt-20 max-[620px]:pl-8 max-[620px]:pr-8">
-              <div className="absolute right-4 top-4 flex items-center gap-2 text-[0.92rem] text-[#c5c8bf] dark:text-[#a1a2a7]">
-                <span className="rounded-full border border-[#3d423b] px-2.5 py-1.5 dark:border-[#d5d8ce]">
+            <section className="relative h-full pl-[240px] pr-10 pt-16 max-[620px]:pl-8 max-[620px]:pr-8">
+              <div className="absolute right-4 top-4 flex items-center gap-2 text-[0.9rem] text-[#c5c8bf]">
+                <span className="rounded-full border border-[#3d423b] px-2.5 py-1.5">
                   Aa
                 </span>
-                <span className="rounded-full border border-[#3d423b] px-2.5 py-1.5 font-semibold dark:border-[#d5d8ce]">
+                <span className="rounded-full border border-[#3d423b] px-2.5 py-1.5 font-semibold">
                   B<span className="italic">I</span>
                   <span className="underline">U</span>
                 </span>
-                <span className="grid h-8 w-8 place-items-center rounded-full border border-[#3d423b] dark:border-[#d5d8ce]">
+                <span className="grid h-8 w-8 place-items-center rounded-full border border-[#3d423b]">
                   <span className="flex flex-col gap-[3px]">
                     <span className="h-1 w-1 rounded-full bg-current" />
                     <span className="h-1 w-1 rounded-full bg-current" />
@@ -120,12 +155,11 @@ export default function CactusPage() {
                   </span>
                 </span>
               </div>
-
               <div className="max-w-[620px]">
-                <h2 className="[font-family:var(--font-lora)] text-[clamp(2.25rem,4vw,4rem)] font-bold leading-[1.12] text-[#f2f0e9] dark:text-[#3e3e44]">
+                <h2 className="[font-family:var(--font-lora)] text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-[1.12] text-[#f2f0e9]">
                   For Faisal had a fire within him
                 </h2>
-                <p className="mt-7 max-w-[520px] [font-family:var(--font-lora)] text-[1.22rem] leading-[1.8] text-[#c7c3ba] dark:text-[#55565c]">
+                <p className="mt-6 max-w-[520px] [font-family:var(--font-lora)] text-[1.15rem] leading-[1.8] text-[#c7c3ba]">
                   and for the first time he was ready to hear its wisdom.
                 </p>
               </div>
