@@ -114,7 +114,7 @@ export default function CactusPage() {
       <main className="mx-auto w-full max-w-[1080px] px-8 max-[700px]:px-5">
         <section className="pt-20 pb-10 text-center max-[700px]:pt-14 max-[700px]:pb-8">
           <h1 className="mx-auto max-w-[640px] text-[clamp(2rem,4.2vw,3.25rem)] font-bold leading-[1.05] tracking-tight text-[#111]">
-            The cleanest markdown notes app.
+            Markdown Notes
           </h1>
           <p className="mx-auto mt-5 max-w-[560px] text-[clamp(1rem,1.4vw,1.12rem)] leading-[1.55] text-[#666]">
             cactus is a simple mac app for writing markdown. your notes are
