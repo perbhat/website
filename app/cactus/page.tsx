@@ -82,12 +82,6 @@ export default function CactusPage() {
           </span>
         </Link>
         <div className="flex items-center gap-6 text-[0.92rem]">
-          <Link
-            href="/"
-            className="!text-[#666] !no-underline hover:!text-[#111]"
-          >
-            home
-          </Link>
           <button
             type="button"
             onClick={() => {
@@ -179,12 +173,7 @@ export default function CactusPage() {
             </div>
           )}
 
-          <p className="mt-6 text-[0.9rem] leading-[1.5] text-[#999]">
-            Completely local.
-            <br />
-            always free.
-          </p>
-          <p className="mt-3 text-[0.78rem] text-[#bbb]">
+          <p className="mt-6 text-[0.78rem] text-[#bbb]">
             macOS · Apple Silicon · v0.1.0
           </p>
         </section>
