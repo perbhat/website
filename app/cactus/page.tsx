@@ -69,9 +69,10 @@ export default function CactusPage() {
           <h1 className="mx-auto max-w-[640px] text-[clamp(2rem,4.2vw,3.25rem)] font-bold leading-[1.05] tracking-tight text-[#111]">
             The cleanest markdown notes app.
           </h1>
-          <p className="mx-auto mt-5 max-w-[520px] text-[clamp(1rem,1.4vw,1.12rem)] leading-[1.55] text-[#666]">
-            Cactus is a tiny Mac app for keeping notes in markdown. Local files,
-            fast search, and just enough formatting to stay out of your way.
+          <p className="mx-auto mt-5 max-w-[560px] text-[clamp(1rem,1.4vw,1.12rem)] leading-[1.55] text-[#666]">
+            cactus is a simple mac app for writing markdown. your notes are
+            automatically saved in a directory structure that is easily
+            accessible by you or your agents.
           </p>
           <div className="mt-8 flex items-center justify-center gap-3 max-[480px]:flex-col">
             <a
