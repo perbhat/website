@@ -10,9 +10,14 @@ const SUPABASE_ANON_KEY =
 
 export default function CactusPage() {
   const [email, setEmail] = useState("");
+  const [useCase, setUseCase] = useState("");
+  const [signupId, setSignupId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [showUseCaseModal, setShowUseCaseModal] = useState(false);
+  const [savingUseCase, setSavingUseCase] = useState(false);
   const emailInputRef = useRef<HTMLInputElement>(null);
+  const useCaseInputRef = useRef<HTMLTextAreaElement>(null);
 
   const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -20,46 +25,67 @@ export default function CactusPage() {
     if (!isValid || submitting) return;
     setSubmitting(true);
     try {
-      await fetch(`${SUPABASE_URL}/rest/v1/cactus_signups`, {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/cactus_signups`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           apikey: SUPABASE_ANON_KEY,
           Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          Prefer: "return=representation",
         },
         body: JSON.stringify({ email }),
       });
+      if (res.ok) {
+        const rows = (await res.json()) as Array<{ id?: string }>;
+        if (rows[0]?.id) setSignupId(rows[0].id);
+      }
     } catch {
       // still confirm submission to user
     }
     setSubmitted(true);
     setSubmitting(false);
+    setShowUseCaseModal(true);
+  }
+
+  async function handleUseCaseSubmit() {
+    if (savingUseCase) return;
+    const trimmed = useCase.trim();
+    if (!trimmed) {
+      setShowUseCaseModal(false);
+      return;
+    }
+    setSavingUseCase(true);
+    if (signupId) {
+      try {
+        await fetch(
+          `${SUPABASE_URL}/rest/v1/cactus_signups?id=eq.${signupId}`,
+          {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            },
+            body: JSON.stringify({ use_case: trimmed }),
+          }
+        );
+      } catch {
+        // ignore
+      }
+    }
+    setSavingUseCase(false);
+    setShowUseCaseModal(false);
   }
 
   useEffect(() => {
+    if (!showUseCaseModal) return;
+    useCaseInputRef.current?.focus();
     const handler = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const isTyping =
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable);
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key !== "j" && e.key !== "J") return;
-
-      if (isTyping) return;
-      if (submitted) return;
-      e.preventDefault();
-      if (isValid) {
-        void handleSubmit();
-      } else {
-        emailInputRef.current?.focus();
-      }
+      if (e.key === "Escape") setShowUseCaseModal(false);
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [submitted, isValid]);
+  }, [showUseCaseModal]);
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-white [text-shadow:none]">
@@ -92,11 +118,6 @@ export default function CactusPage() {
             className="inline-flex items-center gap-2 rounded-[8px] bg-[#111] px-3 py-1.5 text-white transition-colors hover:bg-black disabled:cursor-default disabled:opacity-60"
           >
             <span>{submitted ? "On the list" : "Join waitlist"}</span>
-            {!submitted && (
-              <kbd className="grid h-5 min-w-[20px] place-items-center rounded-[4px] bg-white/15 px-1 font-mono text-[0.72rem] font-medium leading-none text-white/90">
-                J
-              </kbd>
-            )}
           </button>
         </div>
       </nav>
@@ -133,22 +154,13 @@ export default function CactusPage() {
                 <button
                   type="submit"
                   disabled={!isValid || submitting}
-                  className={`inline-flex items-center justify-center gap-2.5 rounded-[10px] px-5 py-2.5 text-[0.98rem] transition-colors ${
+                  className={`inline-flex items-center justify-center rounded-[10px] px-5 py-2.5 text-[0.98rem] transition-colors ${
                     isValid && !submitting
                       ? "bg-[#111] text-white hover:bg-black"
                       : "cursor-not-allowed bg-[#ddd] text-white"
                   }`}
                 >
-                  <span>{submitting ? "..." : "Join waitlist"}</span>
-                  <kbd
-                    className={`grid h-5 min-w-[20px] place-items-center rounded-[4px] px-1 font-mono text-[0.72rem] font-medium leading-none ${
-                      isValid && !submitting
-                        ? "bg-white/15 text-white/90"
-                        : "bg-white/30 text-white"
-                    }`}
-                  >
-                    J
-                  </kbd>
+                  {submitting ? "..." : "Join waitlist"}
                 </button>
               </div>
             </form>
@@ -179,6 +191,61 @@ export default function CactusPage() {
           />
         </section>
       </main>
+
+      {showUseCaseModal && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 px-4"
+          onClick={() => setShowUseCaseModal(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[440px] rounded-[16px] bg-white p-7 shadow-[0_22px_60px_rgba(0,0,0,0.18)]"
+          >
+            <h2 className="text-[1.15rem] font-semibold text-[#111]">
+              What will you use cactus for?
+            </h2>
+            <p className="mt-1 text-[0.9rem] text-[#666]">
+              Helps us build the right thing for you.
+            </p>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void handleUseCaseSubmit();
+              }}
+              className="mt-5 flex flex-col gap-3"
+            >
+              <textarea
+                ref={useCaseInputRef}
+                value={useCase}
+                onChange={(e) => setUseCase(e.target.value)}
+                placeholder="journaling, code notes, second brain, ..."
+                rows={3}
+                className="w-full resize-none rounded-[10px] border border-[#e5e5e5] bg-white px-4 py-2.5 text-[0.95rem] text-[#111] outline-none transition-colors placeholder:text-[#aaa] focus:border-[#111]"
+              />
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowUseCaseModal(false)}
+                  className="rounded-[10px] px-4 py-2 text-[0.9rem] text-[#666] hover:text-[#111]"
+                >
+                  Skip
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingUseCase || !useCase.trim()}
+                  className={`rounded-[10px] px-4 py-2 text-[0.9rem] transition-colors ${
+                    !savingUseCase && useCase.trim()
+                      ? "bg-[#111] text-white hover:bg-black"
+                      : "cursor-not-allowed bg-[#ddd] text-white"
+                  }`}
+                >
+                  {savingUseCase ? "Saving..." : "Send"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
