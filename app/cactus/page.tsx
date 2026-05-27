@@ -4,8 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const DOWNLOAD_URL =
-  "https://github.com/perbhat/website/releases/download/cactus-v0.1.0/Cactus-0.1.0-arm64.dmg";
 const SUPABASE_URL = "https://tnimngitavxsxjfmwqhy.supabase.co";
 const SUPABASE_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRuaW1uZ2l0YXZ4c3hqZm13cWh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxMTAwODEsImV4cCI6MjA5MTY4NjA4MX0.WT4BvZUBnKq6yHkWQK-lVX15ABDnXNAdMQDB_fO_nng";
@@ -32,11 +30,10 @@ export default function CactusPage() {
         body: JSON.stringify({ email }),
       });
     } catch {
-      // still let them download
+      // still confirm submission to user
     }
     setSubmitted(true);
     setSubmitting(false);
-    window.location.href = DOWNLOAD_URL;
   }
 
   useEffect(() => {
@@ -48,13 +45,12 @@ export default function CactusPage() {
           target.tagName === "TEXTAREA" ||
           target.isContentEditable);
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key !== "d" && e.key !== "D") return;
+      if (e.key !== "j" && e.key !== "J") return;
 
       if (isTyping) return;
+      if (submitted) return;
       e.preventDefault();
-      if (submitted) {
-        window.location.href = DOWNLOAD_URL;
-      } else if (isValid) {
+      if (isValid) {
         void handleSubmit();
       } else {
         emailInputRef.current?.focus();
@@ -85,22 +81,22 @@ export default function CactusPage() {
           <button
             type="button"
             onClick={() => {
-              if (submitted) {
-                window.location.href = DOWNLOAD_URL;
-              } else {
-                emailInputRef.current?.focus();
-                emailInputRef.current?.scrollIntoView({
-                  behavior: "smooth",
-                  block: "center",
-                });
-              }
+              if (submitted) return;
+              emailInputRef.current?.focus();
+              emailInputRef.current?.scrollIntoView({
+                behavior: "smooth",
+                block: "center",
+              });
             }}
-            className="inline-flex items-center gap-2 rounded-[8px] bg-[#111] px-3 py-1.5 text-white transition-colors hover:bg-black"
+            disabled={submitted}
+            className="inline-flex items-center gap-2 rounded-[8px] bg-[#111] px-3 py-1.5 text-white transition-colors hover:bg-black disabled:cursor-default disabled:opacity-60"
           >
-            <span>Download</span>
-            <kbd className="grid h-5 min-w-[20px] place-items-center rounded-[4px] bg-white/15 px-1 font-mono text-[0.72rem] font-medium leading-none text-white/90">
-              D
-            </kbd>
+            <span>{submitted ? "On the list" : "Join waitlist"}</span>
+            {!submitted && (
+              <kbd className="grid h-5 min-w-[20px] place-items-center rounded-[4px] bg-white/15 px-1 font-mono text-[0.72rem] font-medium leading-none text-white/90">
+                J
+              </kbd>
+            )}
           </button>
         </div>
       </nav>
@@ -143,7 +139,7 @@ export default function CactusPage() {
                       : "cursor-not-allowed bg-[#ddd] text-white"
                   }`}
                 >
-                  <span>{submitting ? "..." : "Download"}</span>
+                  <span>{submitting ? "..." : "Join waitlist"}</span>
                   <kbd
                     className={`grid h-5 min-w-[20px] place-items-center rounded-[4px] px-1 font-mono text-[0.72rem] font-medium leading-none ${
                       isValid && !submitting
@@ -151,30 +147,24 @@ export default function CactusPage() {
                         : "bg-white/30 text-white"
                     }`}
                   >
-                    D
+                    J
                   </kbd>
                 </button>
               </div>
             </form>
           ) : (
-            <div className="mx-auto mt-8 flex w-full max-w-[440px] flex-col items-center gap-3">
-              <a
-                href={DOWNLOAD_URL}
-                className="inline-flex items-center gap-2.5 rounded-[10px] bg-[#111] px-5 py-2.5 text-[0.98rem] !text-white !no-underline transition-colors hover:bg-black"
-              >
-                <span>Download Cactus</span>
-                <kbd className="grid h-5 min-w-[20px] place-items-center rounded-[4px] bg-white/15 px-1 font-mono text-[0.72rem] font-medium leading-none text-white/90">
-                  D
-                </kbd>
-              </a>
-              <p className="text-[0.85rem] text-[#666]">
-                Your download should begin automatically.
+            <div className="mx-auto mt-8 flex w-full max-w-[440px] flex-col items-center gap-2">
+              <p className="text-[1rem] font-semibold text-[#111]">
+                You&apos;re on the list.
+              </p>
+              <p className="text-[0.9rem] text-[#666]">
+                We&apos;ll be in touch when cactus is ready.
               </p>
             </div>
           )}
 
           <p className="mt-6 text-[0.78rem] text-[#bbb]">
-            macOS · Apple Silicon · v0.1.0
+            macOS · Apple Silicon · coming soon
           </p>
         </section>
 
