@@ -14,6 +14,7 @@ export default function CactusPage() {
   const [signupId, setSignupId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [showUseCaseModal, setShowUseCaseModal] = useState(false);
   const [savingUseCase, setSavingUseCase] = useState(false);
   const emailInputRef = useRef<HTMLInputElement>(null);
@@ -24,6 +25,7 @@ export default function CactusPage() {
   async function handleSubmit() {
     if (!isValid || submitting) return;
     setSubmitting(true);
+    setSubmitError(null);
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/cactus_signups`, {
         method: "POST",
@@ -35,12 +37,26 @@ export default function CactusPage() {
         },
         body: JSON.stringify({ email }),
       });
-      if (res.ok) {
-        const rows = (await res.json()) as Array<{ id?: string }>;
-        if (rows[0]?.id) setSignupId(rows[0].id);
+      if (!res.ok) {
+        const body = await res.text();
+        setSubmitError(
+          `Couldn't save your signup (${res.status}). ${
+            body ? body.slice(0, 200) : "Please try again in a moment."
+          }`
+        );
+        setSubmitting(false);
+        return;
       }
-    } catch {
-      // still confirm submission to user
+      const rows = (await res.json()) as Array<{ id?: string }>;
+      if (rows[0]?.id) setSignupId(rows[0].id);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? `Couldn't reach the server: ${err.message}`
+          : "Couldn't reach the server. Please try again."
+      );
+      setSubmitting(false);
+      return;
     }
     setSubmitted(true);
     setSubmitting(false);
@@ -163,6 +179,11 @@ export default function CactusPage() {
                   {submitting ? "..." : "Join waitlist"}
                 </button>
               </div>
+              {submitError && (
+                <p className="mt-1 text-left text-[0.85rem] text-[#c0392b]">
+                  {submitError}
+                </p>
+              )}
             </form>
           ) : (
             <div className="mx-auto mt-8 flex w-full max-w-[440px] flex-col items-center gap-2">
