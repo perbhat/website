@@ -27,16 +27,18 @@ export default function CactusPage() {
     setSubmitting(true);
     setSubmitError(null);
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/cactus_signups`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          Prefer: "return=representation",
-        },
-        body: JSON.stringify({ email }),
-      });
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/rpc/cactus_join_waitlist`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify({ p_email: email }),
+        }
+      );
       if (!res.ok) {
         const body = await res.text();
         setSubmitError(
@@ -47,8 +49,8 @@ export default function CactusPage() {
         setSubmitting(false);
         return;
       }
-      const rows = (await res.json()) as Array<{ id?: string }>;
-      if (rows[0]?.id) setSignupId(rows[0].id);
+      const id = (await res.json()) as string | null;
+      if (id && typeof id === "string") setSignupId(id);
     } catch (err) {
       setSubmitError(
         err instanceof Error
@@ -73,18 +75,15 @@ export default function CactusPage() {
     setSavingUseCase(true);
     if (signupId) {
       try {
-        await fetch(
-          `${SUPABASE_URL}/rest/v1/cactus_signups?id=eq.${signupId}`,
-          {
-            method: "PATCH",
-            headers: {
-              "Content-Type": "application/json",
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-            },
-            body: JSON.stringify({ use_case: trimmed }),
-          }
-        );
+        await fetch(`${SUPABASE_URL}/rest/v1/rpc/cactus_set_use_case`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify({ p_id: signupId, p_use_case: trimmed }),
+        });
       } catch {
         // ignore
       }
