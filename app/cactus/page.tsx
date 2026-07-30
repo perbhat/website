@@ -4,9 +4,44 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { CACTUS_DOWNLOAD_URL, CACTUS_VERSION } from "./config";
+
 const SUPABASE_URL = "https://tnimngitavxsxjfmwqhy.supabase.co";
 const SUPABASE_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRuaW1uZ2l0YXZ4c3hqZm13cWh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxMTAwODEsImV4cCI6MjA5MTY4NjA4MX0.WT4BvZUBnKq6yHkWQK-lVX15ABDnXNAdMQDB_fO_nng";
+
+// Best-effort download telemetry: never let a failure here block the download.
+async function recordDownload(email: string, source: string) {
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/rpc/cactus_record_download`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      },
+      body: JSON.stringify({
+        p_email: email,
+        p_version: CACTUS_VERSION,
+        p_source: source,
+      }),
+    });
+  } catch {
+    // ignore
+  }
+}
+
+// The DMG is served with Content-Disposition: attachment, so clicking a link
+// starts the download without navigating away from the page (which would kill
+// the use-case modal).
+function startDownload() {
+  const link = document.createElement("a");
+  link.href = CACTUS_DOWNLOAD_URL;
+  link.rel = "noopener";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
 
 export default function CactusPage() {
   const [email, setEmail] = useState("");
@@ -51,6 +86,7 @@ export default function CactusPage() {
       }
       const id = (await res.json()) as string | null;
       if (id && typeof id === "string") setSignupId(id);
+      await recordDownload(email, "landing");
     } catch (err) {
       setSubmitError(
         err instanceof Error
@@ -62,6 +98,7 @@ export default function CactusPage() {
     }
     setSubmitted(true);
     setSubmitting(false);
+    startDownload();
     setShowUseCaseModal(true);
   }
 
@@ -132,7 +169,7 @@ export default function CactusPage() {
             disabled={submitted}
             className="inline-flex items-center gap-2 rounded-[8px] bg-[#111] px-3 py-1.5 text-white transition-colors hover:bg-black disabled:cursor-default disabled:opacity-60"
           >
-            <span>{submitted ? "On the list" : "Join waitlist"}</span>
+            <span>{submitted ? "Downloaded" : "Download"}</span>
           </button>
         </div>
       </nav>
@@ -175,7 +212,7 @@ export default function CactusPage() {
                       : "cursor-not-allowed bg-[#ddd] text-white"
                   }`}
                 >
-                  {submitting ? "..." : "Join waitlist"}
+                  {submitting ? "..." : "Download"}
                 </button>
               </div>
               {submitError && (
@@ -187,16 +224,24 @@ export default function CactusPage() {
           ) : (
             <div className="mx-auto mt-8 flex w-full max-w-[440px] flex-col items-center gap-2">
               <p className="text-[1rem] font-semibold text-[#111]">
-                You&apos;re on the list.
+                Your download is starting.
               </p>
               <p className="text-[0.9rem] text-[#666]">
-                We&apos;ll be in touch when cactus is ready.
+                Didn&apos;t start?{" "}
+                <a
+                  href={CACTUS_DOWNLOAD_URL}
+                  className="!text-[#111] underline"
+                  onClick={() => void recordDownload(email, "landing-retry")}
+                >
+                  Download again
+                </a>
+                .
               </p>
             </div>
           )}
 
           <p className="mt-6 text-[0.78rem] text-[#bbb]">
-            macOS · Apple Silicon · coming soon
+            macOS · Apple Silicon · v{CACTUS_VERSION}
           </p>
         </section>
 
