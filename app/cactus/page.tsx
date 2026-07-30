@@ -224,9 +224,6 @@ export default function CactusPage() {
             <h2 className="text-[1.15rem] font-semibold text-[#111]">
               What will you use cactus for?
             </h2>
-            <p className="mt-1 text-[0.9rem] text-[#666]">
-              Helps us build the right thing for you.
-            </p>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -238,7 +235,7 @@ export default function CactusPage() {
                 ref={useCaseInputRef}
                 value={useCase}
                 onChange={(e) => setUseCase(e.target.value)}
-                placeholder="journaling, code notes, second brain, ..."
+                placeholder="no wrong answers"
                 rows={3}
                 className="w-full resize-none rounded-[10px] border border-[#e5e5e5] bg-white px-4 py-2.5 text-[0.95rem] text-[#111] outline-none transition-colors placeholder:text-[#aaa] focus:border-[#111]"
               />
