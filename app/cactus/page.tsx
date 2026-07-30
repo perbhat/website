@@ -167,11 +167,7 @@ export default function CactusPage() {
               });
             }}
             disabled={submitted}
-            className={`inline-flex items-center gap-2 rounded-[8px] px-3 py-1.5 text-white transition-colors disabled:cursor-default disabled:opacity-60 ${
-              submitted || isValid
-                ? "bg-[#111] hover:bg-black"
-                : "bg-[#ddd] hover:bg-[#ccc]"
-            }`}
+            className="inline-flex items-center gap-2 rounded-[8px] bg-[#111] px-3 py-1.5 text-white transition-colors hover:bg-black disabled:cursor-default disabled:opacity-60"
           >
             <span>{submitted ? "Downloaded" : "Download"}</span>
           </button>
