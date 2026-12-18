@@ -1,3 +1,4 @@
+import { recordDownloadEmail } from "@/lib/download-email";
 import { getDownloadConfig } from "@/app/clipscreen/download-config";
 
 function error(message: string, status: number) {
@@ -30,11 +31,7 @@ export async function POST(request: Request) {
     return error("The download is temporarily unavailable. Please try again.", 502);
   }
 
-  const recorded = await fetch(`${config.supabaseUrl}/rest/v1/rpc/clipscreen_record_download`, {
-    method: "POST",
-    headers: { apikey: config.supabaseKey, "Content-Type": "application/json" },
-    body: JSON.stringify({ p_email: email }),
-  }).catch(() => null);
+  const recorded = await recordDownloadEmail(email, config.version, "clipscreen").catch(() => null);
 
   if (!recorded?.ok) {
     await asset.body.cancel();

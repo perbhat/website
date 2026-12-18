@@ -4,31 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { recordDownloadEmail, SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/download-email";
 import { CACTUS_DOWNLOAD_URL, CACTUS_VERSION } from "./config";
 
-const SUPABASE_URL = "https://tnimngitavxsxjfmwqhy.supabase.co";
-const SUPABASE_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRuaW1uZ2l0YXZ4c3hqZm13cWh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxMTAwODEsImV4cCI6MjA5MTY4NjA4MX0.WT4BvZUBnKq6yHkWQK-lVX15ABDnXNAdMQDB_fO_nng";
-
-// Best-effort download telemetry: never let a failure here block the download.
+// Keep Cactus download telemetry best-effort.
 async function recordDownload(email: string, source: string) {
-  try {
-    await fetch(`${SUPABASE_URL}/rest/v1/rpc/cactus_record_download`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-      },
-      body: JSON.stringify({
-        p_email: email,
-        p_version: CACTUS_VERSION,
-        p_source: source,
-      }),
-    });
-  } catch {
-    // ignore
-  }
+  await recordDownloadEmail(email, CACTUS_VERSION, source).catch(() => {});
 }
 
 // The DMG is served with Content-Disposition: attachment, so clicking a link
