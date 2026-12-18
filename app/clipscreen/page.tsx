@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
 import { getDownloadConfig } from "./download-config";
 import { DownloadForm } from "./download-form";
@@ -42,6 +43,9 @@ export default function ClipScreenPage() {
       ) : (
         <p className="mt-8 text-sm">Download coming soon</p>
       )}
+      <footer className="mt-6 text-sm">
+        <Link href="/clipscreen/privacy">Privacy policy</Link>
+      </footer>
     </article>
   );
 }
