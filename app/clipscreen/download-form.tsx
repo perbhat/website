@@ -14,7 +14,6 @@ export function DownloadForm() {
     event.preventDefault();
     const email = normalizeEmail(address);
     if (busy || !email) return;
-    const subscribeToUpdates = !new FormData(event.currentTarget).has("optOutOfUpdates");
     setBusy(true);
     setMessage("");
     setFailed(false);
@@ -23,7 +22,7 @@ export function DownloadForm() {
       const response = await fetch("/api/clipscreen/download", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, subscribeToUpdates }),
+        body: JSON.stringify({ email }),
       });
       if (!response.ok) {
         const data = await response.json().catch(() => null);
@@ -48,8 +47,8 @@ export function DownloadForm() {
   }
 
   return (
-    <form className="mt-8 max-w-[22rem] text-base" onSubmit={download} aria-busy={busy}>
-      <div className="flex gap-2">
+    <form className="relative mt-8 text-base" onSubmit={download} aria-busy={busy}>
+      <div className="flex gap-1 rounded-2xl border border-white/15 bg-white/[0.06] p-1.5 focus-within:border-white/50">
         <label className="sr-only" htmlFor="clipscreen-email">Email address to download</label>
         <input
           id="clipscreen-email"
@@ -57,25 +56,21 @@ export function DownloadForm() {
           type="email"
           autoComplete="email"
           maxLength={254}
-          placeholder="you@example.com"
+          placeholder="Email address"
           value={address}
           onChange={(event) => setAddress(event.target.value)}
           required
-          className="min-w-0 flex-1 rounded-lg border border-[#dedede] bg-white px-3 py-2.5 text-[#171717] placeholder:text-[#929298]"
+          className="min-w-0 flex-1 px-2 text-white outline-none placeholder:text-[#99999f]"
         />
         <button
           type="submit"
           disabled={busy || !canDownload}
-          className="shrink-0 rounded-lg bg-[#171717] px-4 py-2.5 font-medium text-white hover:bg-[#353535] disabled:cursor-default disabled:bg-[#f4f4f4] disabled:text-[#88888e]"
+          className="shrink-0 cursor-pointer rounded-[10px] bg-white px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 disabled:cursor-default disabled:bg-white/10 disabled:text-[#aaaab0]"
         >
           {busy ? "Preparing…" : "Download"}
         </button>
       </div>
-      <label className="mt-3 flex w-fit items-center gap-2 text-sm text-[#707074] cursor-pointer">
-        <input name="optOutOfUpdates" type="checkbox" className="size-4 accent-[#0667ce]" />
-        Opt out of future updates
-      </label>
-      {message && <p className="mt-2" role={failed ? "alert" : "status"}>{message}</p>}
+      {message && <p className="mt-3 text-sm text-zinc-300" role={failed ? "alert" : "status"}>{message}</p>}
     </form>
   );
 }
