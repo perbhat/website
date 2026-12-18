@@ -1,4 +1,4 @@
-import { recordDownloadEmail } from "@/app/clipscreen/download-email";
+import { readEmail, recordDownloadEmail } from "@/app/clipscreen/download-email";
 import { getDownloadConfig } from "@/app/clipscreen/download-config";
 
 function error(message: string, status: number) {
@@ -9,9 +9,8 @@ export async function POST(request: Request) {
   const config = getDownloadConfig();
   if (!config) return error("The Mac download is not available yet.", 503);
 
-  const form = await request.json().catch(() => null);
-  const email = typeof form?.email === "string" ? form.email.trim().toLowerCase() : "";
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  const email = await readEmail(request);
+  if (!email) {
     return error("Enter a valid email address.", 400);
   }
 

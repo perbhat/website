@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getDownloadConfig } from "./download-config";
 import { DownloadForm } from "./download-form";
+import { UpdatesSignup } from "./updates-signup";
 
 // Read the release token from the deployment environment on each request.
 export const dynamic = "force-dynamic";
@@ -26,6 +27,7 @@ export default function ClipScreenPage() {
             <p className="mt-6 text-sm font-medium text-[#654c3d]">Download coming soon</p>
           )}
           <p className="mt-2 text-sm text-[#655d56]">macOS 14 or later · Apple silicon and Intel</p>
+          <UpdatesSignup />
         </div>
         <figure className="m-0 grid place-items-center rounded-2xl border border-black/10 bg-[#dfd7ce] px-5 py-6 sm:justify-self-end">
           <Image

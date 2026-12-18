@@ -7,3 +7,8 @@ The download form appears when the deployment has the following settings.
 - The current ZIP's asset ID is set in `download-config.ts`. For later releases, update the default asset ID or override it with `CLIPSCREEN_RELEASE_ASSET_ID` in Vercel. Set `CLIPSCREEN_DOWNLOAD_TOKEN` as a server-only variable using a fine-grained GitHub token with **Contents: Read** for only the private ClipScreen repository. Set `CLIPSCREEN_RELEASE_VERSION` when releasing a version other than 1.4.1. Deploy after setting the variables.
 
 The server checks the submitted email and records it before returning the ZIP. The visitor only receives the ZIP response, so the GitHub token and private asset URL remain on the server.
+
+
+## Feature updates
+
+The optional signup form records explicit opt-ins in `public.clipscreen_update_signups` in vedicstar. The public API can insert an email but cannot list signups. When preparing an update, use distinct addresses from this table. Download records do not count as subscriptions. The form collects signups and does not send email.
