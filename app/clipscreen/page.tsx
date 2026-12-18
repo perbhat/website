@@ -16,7 +16,6 @@ export default function ClipScreenPage() {
     <article className="mx-auto max-w-[640px] px-4 [text-shadow:none]">
       <div className="grid items-center gap-8 sm:grid-cols-[1fr_190px]">
         <div>
-          <Image src="/clipscreen/icon.png" alt="" width={72} height={72} priority className="-ml-2 mb-2" />
           <h1 className="font-[var(--font-playfair)] text-5xl leading-tight tracking-tight">ClipScreen</h1>
           <p className="mt-4 max-w-[34ch] text-lg leading-relaxed">
             Take a screenshot. Copy or save it right from the corner of your screen.
