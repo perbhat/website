@@ -63,7 +63,6 @@ export function DownloadForm() {
       >
         {busy ? "Preparing download…" : "Download for Mac"}
       </button>
-      <p className="mt-2 text-xs text-[#655d56]">ClipScreen records your email with your download.</p>
       {message && <p className="mt-2" role={failed ? "alert" : "status"}>{message}</p>}
     </form>
   );

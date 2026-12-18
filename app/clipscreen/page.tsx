@@ -40,9 +40,6 @@ export default function ClipScreenPage() {
           />
         </figure>
       </div>
-      <div className="mt-9 border-t border-black/15 pt-5 text-[0.95em] text-[#514942]">
-        Previews stay until you act on them. Drag the stack to either corner, or hide the menu bar icon.
-      </div>
     </article>
   );
 }
