@@ -24,9 +24,9 @@ export function UpdatesSignup() {
   }
 
   return (
-    <details className="mt-4 max-w-xs font-sans text-sm">
-      <summary className="w-fit cursor-pointer text-[#51453c] hover:underline">
-        Just want feature updates?
+    <details className="max-w-xs">
+      <summary className="w-fit cursor-pointer">
+        Feature updates only
       </summary>
       {status === "saved" ? (
         <p className="mt-2" role="status">You’re signed up for ClipScreen feature updates.</p>
@@ -41,7 +41,7 @@ export function UpdatesSignup() {
             maxLength={254}
             placeholder="you@example.com"
             required
-            className="mt-1 w-full rounded-lg border border-black/20 bg-white/70 px-3 py-2"
+            className="mt-1 w-full text-base rounded-lg border border-black/20 bg-white/70 px-3 py-2"
           />
           <button
             type="submit"

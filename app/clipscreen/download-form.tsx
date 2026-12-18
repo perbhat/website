@@ -48,7 +48,7 @@ export function DownloadForm() {
   }
 
   return (
-    <form className="mt-6 max-w-sm font-sans text-sm" onSubmit={download} aria-busy={busy}>
+    <form className="mt-8 max-w-[22rem] text-base" onSubmit={download} aria-busy={busy}>
       <div className="flex gap-2">
         <label className="sr-only" htmlFor="clipscreen-email">Email address to download</label>
         <input
@@ -61,18 +61,18 @@ export function DownloadForm() {
           value={address}
           onChange={(event) => setAddress(event.target.value)}
           required
-          className="min-w-0 flex-1 rounded-xl border border-[#dedede] bg-white px-3 py-2.5 text-[#171717] placeholder:text-[#777]"
+          className="min-w-0 flex-1 rounded-lg border border-[#dedede] bg-white px-3 py-2.5 text-[#171717] placeholder:text-[#929298]"
         />
         <button
           type="submit"
           disabled={busy || !canDownload}
-          className="shrink-0 rounded-xl bg-[#171717] px-4 py-2.5 font-semibold text-white hover:bg-[#353535] disabled:cursor-default disabled:bg-[#f4f4f4] disabled:text-[#707070]"
+          className="shrink-0 rounded-lg bg-[#171717] px-4 py-2.5 font-medium text-white hover:bg-[#353535] disabled:cursor-default disabled:bg-[#f4f4f4] disabled:text-[#88888e]"
         >
           {busy ? "Preparing…" : "Download"}
         </button>
       </div>
-      <label className="mt-3 flex w-fit items-center gap-2 text-[#626262]">
-        <input name="optOutOfUpdates" type="checkbox" className="size-4 accent-[#171717]" />
+      <label className="mt-3 flex w-fit items-center gap-2 text-sm text-[#707074] cursor-pointer">
+        <input name="optOutOfUpdates" type="checkbox" className="size-4 accent-[#0667ce]" />
         Opt out of future updates
       </label>
       {message && <p className="mt-2" role={failed ? "alert" : "status"}>{message}</p>}
