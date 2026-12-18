@@ -13,21 +13,9 @@ export const metadata: Metadata = {
 };
 
 const roadmap = [
-  {
-    title: "Quick capture",
-    description: "Capture an area or the whole screen with a keyboard shortcut.",
-    status: "Shipped",
-  },
-  {
-    title: "Stacked previews",
-    description: "Copy or save from the preview, or drag the stack to the other corner.",
-    status: "Shipped",
-  },
-  {
-    title: "Quick markup",
-    description: "Simple annotations for the moments a screenshot needs a little context.",
-    status: "Exploring",
-  },
+  { title: "Quick capture", status: "done" },
+  { title: "Stacked previews", status: "done" },
+  { title: "Quick markup", status: "coming soon" },
 ] as const;
 
 export default function ClipScreenPage() {
@@ -74,13 +62,10 @@ export default function ClipScreenPage() {
           </p>
         </div>
         <ul className="mt-6 list-none divide-y divide-black/10 border-y border-black/10 p-0">
-          {roadmap.map(({ title, description, status }) => (
-            <li key={title} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-4">
-              <div>
-                <h3 className="font-sans text-sm font-semibold">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#655d56]">{description}</p>
-              </div>
-              <span className="self-start rounded-full border border-black/15 px-2.5 py-0.5 font-sans text-xs text-[#514942]">
+          {roadmap.map(({ title, status }) => (
+            <li key={title} className="flex items-center justify-between gap-3 py-3">
+              <h3 className="font-sans text-sm font-semibold">{title}</h3>
+              <span className="rounded-full border border-black/15 px-2.5 py-0.5 font-sans text-xs text-[#514942]">
                 {status}
               </span>
             </li>
