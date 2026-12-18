@@ -49,8 +49,8 @@ export default function ClipScreenPage() {
         </div>
         <figure className="m-0 grid place-items-center rounded-2xl border border-black/10 bg-[#dfd7ce] px-5 py-6 sm:justify-self-end">
           <Image
-            src="/clipscreen/preview-stack.png"
-            alt="Three stacked screenshot previews with Copy and Save controls on the middle one"
+            src="/clipscreen/macos-preview-stack.png"
+            alt="Three ClipScreen previews of abstract macOS wallpapers, with Copy and Save on the middle preview"
             width={368}
             height={716}
             sizes="150px"
