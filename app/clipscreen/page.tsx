@@ -18,7 +18,7 @@ export default function ClipScreenPage() {
         <div>
           <h1 className="font-[var(--font-playfair)] text-5xl leading-tight tracking-tight">ClipScreen</h1>
           <p className="mt-4 max-w-[34ch] text-lg leading-relaxed">
-            Take a screenshot. Copy or save it right from the corner of your screen.
+            Screenshot. Copy. Save. Fast. Free.
           </p>
           {getDownloadConfig() ? (
             <DownloadForm />
