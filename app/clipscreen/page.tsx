@@ -53,7 +53,7 @@ export default function ClipScreenPage() {
         </h2>
         <div className="mt-4 max-w-[58ch] space-y-3 text-[0.95em] text-[#514942]">
           <p>
-            I’m building ClipScreen because I love a good utility. I want tools that are simple,
+            I’m building ClipScreen because I love design. I want tools that are simple,
             precise, and delightful to use.
           </p>
           <p>
