@@ -1,4 +1,4 @@
-import { recordDownloadEmail } from "@/lib/download-email";
+import { recordDownloadEmail } from "@/app/clipscreen/download-email";
 import { getDownloadConfig } from "@/app/clipscreen/download-config";
 
 function error(message: string, status: number) {
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     return error("The download is temporarily unavailable. Please try again.", 502);
   }
 
-  const recorded = await recordDownloadEmail(email, config.version, "clipscreen").catch(() => null);
+  const recorded = await recordDownloadEmail(email, config.version).catch(() => null);
 
   if (!recorded?.ok) {
     await asset.body.cancel();
