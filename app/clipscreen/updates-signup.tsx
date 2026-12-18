@@ -26,7 +26,7 @@ export function UpdatesSignup() {
   return (
     <details className="mt-4 max-w-xs font-sans text-sm">
       <summary className="w-fit cursor-pointer text-[#51453c] hover:underline">
-        Get feature updates
+        Just want feature updates?
       </summary>
       {status === "saved" ? (
         <p className="mt-2" role="status">You’re signed up for ClipScreen feature updates.</p>

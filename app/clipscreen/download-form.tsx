@@ -45,7 +45,7 @@ export function DownloadForm() {
 
   return (
     <form className="mt-6 max-w-xs font-sans text-sm" onSubmit={download} aria-busy={busy}>
-      <label className="block font-medium" htmlFor="clipscreen-email">Email address</label>
+      <label className="block font-medium" htmlFor="clipscreen-email">Email address to download</label>
       <input
         id="clipscreen-email"
         name="email"
