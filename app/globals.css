@@ -27,3 +27,16 @@ a {
 a:hover {
   color: var(--accent-hover);
 }
+
+body:has(.clipscreen-landing) {
+  background: #fcfcfc;
+}
+
+.site-shell:has(.clipscreen-landing) {
+  width: min(calc(100% - 2.5rem), 48rem);
+  max-width: none;
+}
+
+.site-shell:has(.clipscreen-landing) > .site-masthead {
+  display: none;
+}
