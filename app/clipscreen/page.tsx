@@ -3,6 +3,9 @@ import Image from "next/image";
 import { getDownloadConfig } from "./download-config";
 import { DownloadForm } from "./download-form";
 
+// Read the release token from the deployment environment on each request.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "ClipScreen for Mac",
   description: "Capture an area or your whole screen, then copy or save it from a preview in the corner.",
