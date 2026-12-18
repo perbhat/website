@@ -11,4 +11,4 @@ The server checks the submitted email and records it before returning the ZIP. T
 
 ## Feature updates
 
-The optional signup form records explicit opt-ins in `public.clipscreen_update_signups` in vedicstar. The public API can insert an email but cannot list signups. When preparing an update, use distinct addresses from this table. Download records do not count as subscriptions. The form collects signups and does not send email.
+The optional signup form records explicit opt-ins in `public.clipscreen_update_signups` in vedicstar. The public API can insert an email but cannot list signups. When preparing an update, use distinct addresses from this table. The download form also subscribes people who leave the opt-out unchecked. A download record alone does not count as a subscription. The form collects signups and does not send email.

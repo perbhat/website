@@ -1,16 +1,20 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
+import { normalizeEmail } from "./email-address";
 
 export function DownloadForm() {
+  const [address, setAddress] = useState("");
+  const canDownload = normalizeEmail(address) !== null;
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
 
   async function download(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy) return;
-    const email = new FormData(event.currentTarget).get("email");
+    const email = normalizeEmail(address);
+    if (busy || !email) return;
+    const subscribeToUpdates = !new FormData(event.currentTarget).has("optOutOfUpdates");
     setBusy(true);
     setMessage("");
     setFailed(false);
@@ -19,7 +23,7 @@ export function DownloadForm() {
       const response = await fetch("/api/clipscreen/download", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, subscribeToUpdates }),
       });
       if (!response.ok) {
         const data = await response.json().catch(() => null);
@@ -44,25 +48,33 @@ export function DownloadForm() {
   }
 
   return (
-    <form className="mt-6 max-w-xs font-sans text-sm" onSubmit={download} aria-busy={busy}>
-      <label className="block font-medium" htmlFor="clipscreen-email">Email address to download</label>
-      <input
-        id="clipscreen-email"
-        name="email"
-        type="email"
-        autoComplete="email"
-        maxLength={254}
-        placeholder="you@example.com"
-        required
-        className="mt-1 w-full rounded-lg border border-black/20 bg-white/70 px-3 py-2"
-      />
-      <button
-        type="submit"
-        disabled={busy}
-        className="mt-2 w-full rounded-lg bg-[#312923] px-4 py-2.5 font-semibold text-white hover:bg-[#4a3b30] disabled:opacity-60"
-      >
-        {busy ? "Preparing download…" : "Download for Mac"}
-      </button>
+    <form className="mt-6 max-w-sm font-sans text-sm" onSubmit={download} aria-busy={busy}>
+      <div className="flex gap-2">
+        <label className="sr-only" htmlFor="clipscreen-email">Email address to download</label>
+        <input
+          id="clipscreen-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          maxLength={254}
+          placeholder="you@example.com"
+          value={address}
+          onChange={(event) => setAddress(event.target.value)}
+          required
+          className="min-w-0 flex-1 rounded-xl border border-[#dedede] bg-white px-3 py-2.5 text-[#171717] placeholder:text-[#777]"
+        />
+        <button
+          type="submit"
+          disabled={busy || !canDownload}
+          className="shrink-0 rounded-xl bg-[#171717] px-4 py-2.5 font-semibold text-white hover:bg-[#353535] disabled:cursor-default disabled:bg-[#f4f4f4] disabled:text-[#707070]"
+        >
+          {busy ? "Preparing…" : "Download"}
+        </button>
+      </div>
+      <label className="mt-3 flex w-fit items-center gap-2 text-[#626262]">
+        <input name="optOutOfUpdates" type="checkbox" className="size-4 accent-[#171717]" />
+        Opt out of future updates
+      </label>
       {message && <p className="mt-2" role={failed ? "alert" : "status"}>{message}</p>}
     </form>
   );

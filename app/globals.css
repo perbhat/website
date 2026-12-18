@@ -29,7 +29,7 @@ a:hover {
 }
 
 body:has(.clipscreen-landing) {
-  background: #fcfcfc;
+  background: #fff;
 }
 
 .site-shell:has(.clipscreen-landing) {

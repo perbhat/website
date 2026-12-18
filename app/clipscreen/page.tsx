@@ -38,7 +38,7 @@ export default function ClipScreenPage() {
           )}
           <UpdatesSignup />
         </div>
-        <figure className="mt-6 grid w-fit place-items-center rounded-2xl bg-[#f3f3f3] px-5 py-5 sm:justify-self-end">
+        <figure className="mt-6 grid w-fit place-items-center rounded-2xl px-5 py-5 sm:justify-self-end">
           <Image
             src="/clipscreen/macos-preview-stack-controls-last.png"
             alt="Three ClipScreen previews of abstract macOS wallpapers, with Copy and Save on the bottom preview"

@@ -1,10 +1,11 @@
+import { normalizeEmail } from "./email-address";
+
 const SUPABASE_URL = "https://hclfnnewyxgkybeekzrq.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_WHtQzE1ruI6leaC-605lGg_alrx0-rY";
 
 export async function readEmail(request: Request) {
   const form = await request.json().catch(() => null);
-  const email = typeof form?.email === "string" ? form.email.trim().toLowerCase() : "";
-  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+  return normalizeEmail(form?.email);
 }
 
 function saveEmail(table: string, data: { email: string; version?: string }) {
