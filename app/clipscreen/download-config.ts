@@ -1,7 +1,20 @@
 export function getDownloadConfig() {
-  const assetId = process.env.CLIPSCREEN_RELEASE_ASSET_ID ?? "902224619";
+  const assetId = process.env.CLIPSCREEN_RELEASE_ASSET_ID ?? "904118285";
   const githubToken = process.env.CLIPSCREEN_DOWNLOAD_TOKEN;
 
   if (!assetId || !/^\d+$/.test(assetId) || !githubToken) return null;
-  return { assetId, githubToken, version: process.env.CLIPSCREEN_RELEASE_VERSION || "1.4.1" };
+  return { assetId, githubToken, build: "8", version: process.env.CLIPSCREEN_RELEASE_VERSION || "1.5" };
+}
+
+export function fetchArchive(config: NonNullable<ReturnType<typeof getDownloadConfig>>) {
+  return fetch(
+    `https://api.github.com/repos/perbhat/ClipScreen/releases/assets/${config.assetId}`,
+    {
+      cache: "no-store",
+      headers: {
+        Accept: "application/octet-stream",
+        Authorization: `Bearer ${config.githubToken}`,
+      },
+    },
+  ).catch(() => null);
 }

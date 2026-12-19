@@ -1,6 +1,6 @@
 import { normalizeEmail } from "@/app/clipscreen/email-address";
 import { recordDownloadEmail, recordUpdateSignup } from "@/app/clipscreen/download-email";
-import { getDownloadConfig } from "@/app/clipscreen/download-config";
+import { fetchArchive, getDownloadConfig } from "@/app/clipscreen/download-config";
 
 function error(message: string, status: number) {
   return Response.json({ error: message }, { status });
@@ -16,17 +16,7 @@ export async function POST(request: Request) {
     return error("Enter a valid email address.", 400);
   }
 
-  const asset = await fetch(
-    `https://api.github.com/repos/perbhat/ClipScreen/releases/assets/${config.assetId}`,
-    {
-      cache: "no-store",
-      headers: {
-        Accept: "application/octet-stream",
-        Authorization: `Bearer ${config.githubToken}`,
-      },
-    },
-  ).catch(() => null);
-
+  const asset = await fetchArchive(config);
   if (!asset?.ok || !asset.body || asset.headers.get("content-type")?.includes("json")) {
     await asset?.body?.cancel();
     return error("The download is temporarily unavailable. Please try again.", 502);
