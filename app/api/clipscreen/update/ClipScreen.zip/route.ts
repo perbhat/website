@@ -4,6 +4,7 @@ import { fetchArchive, getDownloadConfig } from "@/app/clipscreen/download-confi
 // Keep digests of previous releases so users can skip versions.
 // This separates in-app updates from first downloads, not per-user authentication.
 const releaseDigests = new Set([
+  "ad464b2958a92b3ecd9ce0adaf3686e5c560a350f44079f4d1bdd074746cb456",
   "94c95c5909f77c0e28faf778e080c136f2e933caba3fae91e03f491c6af0ef06",
 ]);
 

@@ -1,9 +1,9 @@
 export function getDownloadConfig() {
-  const assetId = process.env.CLIPSCREEN_RELEASE_ASSET_ID ?? "904118285";
+  const assetId = process.env.CLIPSCREEN_RELEASE_ASSET_ID ?? "904938051";
   const githubToken = process.env.CLIPSCREEN_DOWNLOAD_TOKEN;
 
   if (!assetId || !/^\d+$/.test(assetId) || !githubToken) return null;
-  return { assetId, githubToken, build: "8", version: process.env.CLIPSCREEN_RELEASE_VERSION || "1.5" };
+  return { assetId, githubToken, build: "9", version: process.env.CLIPSCREEN_RELEASE_VERSION || "1.6" };
 }
 
 export function fetchArchive(config: NonNullable<ReturnType<typeof getDownloadConfig>>) {

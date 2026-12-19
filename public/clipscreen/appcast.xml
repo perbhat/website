@@ -5,14 +5,14 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>ClipScreen</title>
     <sparkle:bundleIdentifier>local.clipscreen.mac</sparkle:bundleIdentifier>
     <item>
-      <title>ClipScreen 1.5</title>
-      <sparkle:version>8</sparkle:version>
-      <sparkle:shortVersionString>1.5</sparkle:shortVersionString>
+      <title>ClipScreen 1.6</title>
+      <sparkle:version>9</sparkle:version>
+      <sparkle:shortVersionString>1.6</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://www.perbhat.com/api/clipscreen/update/ClipScreen.zip?build=8" length="2477297" type="application/octet-stream" sparkle:edSignature="JJl5t+hGAQkAZ4Zewsoh/DGGVdmC8bs2RFcMWESbI/+HHtZTtOS9OkTQdseCpP715ItBfon2DlBVxa/Sdt3MCg=="></enclosure>
+      <enclosure url="https://www.perbhat.com/api/clipscreen/update/ClipScreen.zip?build=9" length="2497154" type="application/octet-stream" sparkle:edSignature="nE6q+MvAvg2T8cplif3/hBZmMrLkr5sGSWCjK+mL20d9XoxPpaBtk9q8FKvBLwNINF5uiUFoceTlRBUhj8XOAA=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: Z2Z2Xe/t2p7QhrYyK1pVXSWwcvCxOQj2bV8K4t64uIcFfaU6im1y0RFhFEH41pncDAqHXBQg7WsacUdkxzpACw==
+edSignature: 4zDJutcQVsAeYgvaDOdM3GOhy1VtILBZaKj/fJdzo1eRu5NuI7KvxrpZOTltYteiLcdUD3YHaC+e4VtUps4IAA==
 length: 1024
 -->
