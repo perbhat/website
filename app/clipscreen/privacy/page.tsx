@@ -15,6 +15,14 @@ export default function PrivacyPage() {
         you ask. It processes them on your Mac and never uploads them.
       </p>
       <p>
+        Share usage statistics is on by default and can be turned off in
+        ClipScreen settings. If you take a screenshot, the app sends a random
+        ID that changes each UTC day so we can count active installs. We store
+        the ID and the date. The app doesn’t send screenshots, email addresses,
+        or device details with this report. Our hosting provider receives the IP
+        address as part of the web request. We don’t store it in the usage records.
+      </p>
+      <p>
         To track downloads, we store your email address, the app version and
         the download time in Supabase. Downloading doesn’t sign you up for
         emails.
